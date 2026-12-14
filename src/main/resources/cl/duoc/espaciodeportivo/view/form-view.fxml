@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.espaciodeportivo.controller.ReservaFormController"
+      spacing="12" prefWidth="440">
+    <padding><Insets top="20" right="25" bottom="20" left="25"/></padding>
+
+    <Label fx:id="lblTitulo" text="Nueva Reserva" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Usuario:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbUsuario" prefWidth="260" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo de Cancha:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbTipoCancha" prefWidth="260" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Fecha:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpFecha" prefWidth="260" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Hora Inicio (8-22):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtHoraInicio" promptText="Ej: 14" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Duración (horas):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDuracion" promptText="Ej: 1 o 2" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Valor Hora Base:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtValorBase" promptText="Ej: 15000" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <VBox fx:id="paneFutbolito" spacing="8">
+        <Label text="Opciones Futbolito" style="-fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Superficie:"/>
+            <ComboBox fx:id="cbSuperficie" prefWidth="150"/>
+        </HBox>
+        <CheckBox fx:id="chkBalonPetos" text="Incluir balón y petos (+$5.000)"/>
+    </VBox>
+
+    <VBox fx:id="panePadel" spacing="8">
+        <Label text="Opciones Pádel" style="-fx-font-weight: bold;"/>
+        <CheckBox fx:id="chkTechada" text="Cancha techada (+$4.000)"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Cantidad paletas (+$2.500 c/u):"/>
+            <TextField fx:id="txtPaletas" text="0" prefWidth="70"/>
+        </HBox>
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar"/>
+        <Button text="Guardar" onAction="#onGuardar"
+                style="-fx-background-color: #1B365D; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+</VBox>

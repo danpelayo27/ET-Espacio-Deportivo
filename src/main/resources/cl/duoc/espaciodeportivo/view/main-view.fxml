@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.espaciodeportivo.controller.MainController"
+            prefWidth="920" prefHeight="540">
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #1B365D;">
+            <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+            <Label text="Espacio Deportivo Duoc — Gestión de Reservas"
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por usuario, RUT o tipo de cancha..."
+                           HBox.hgrow="ALWAYS"/>
+                <Button text="Nueva Reserva" onAction="#onNuevaReserva"
+                        style="-fx-background-color: #FFB81C; -fx-font-weight: bold;"/>
+                <Button text="Editar" onAction="#onEditarReserva"/>
+                <Button text="Eliminar" onAction="#onEliminarReserva"
+                        style="-fx-background-color: #D9534F; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tblReservas">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+                <TableColumn fx:id="colUsuario" text="Usuario" prefWidth="165"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="95"/>
+                <TableColumn fx:id="colFecha" text="Fecha" prefWidth="95"/>
+                <TableColumn fx:id="colHora" text="Hora" prefWidth="65"/>
+                <TableColumn fx:id="colHoras" text="Duración" prefWidth="75"/>
+                <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="210"/>
+                <TableColumn fx:id="colTotal" text="Total Final ($)" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #f4f4f4;">
+            <padding><Insets top="8" right="15" bottom="8" left="15"/></padding>
+            <Label fx:id="lblEstado" text="Listo."/>
+        </HBox>
+    </bottom>
+</BorderPane>
