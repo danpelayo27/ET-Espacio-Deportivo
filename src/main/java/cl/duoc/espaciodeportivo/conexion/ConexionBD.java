@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class ConexionBD {
     private static final String URL = "jdbc:mysql://localhost:3306/espacio_deportivo?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago";
     private static final String USER = "root";
-    private static final String PASSWORD = "tu_clave";
+    private static final String PASSWORD = "";
 
     private ConexionBD() {
     }
